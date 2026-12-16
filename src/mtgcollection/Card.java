@@ -68,7 +68,7 @@ public class Card {
     }
 
     // getUserCards -> String[] which is a list of "Card ID | Card Name | Card Set | Rarity | Artist | Card Value" for every user's card
-    static ArrayList<String> viewCards(Connection conn, int userid)
+    public static ArrayList<String> viewCards(Connection conn, int userid)
     {
         String sql = "SELECT * FROM card WHERE user_id = ?";
         ArrayList<String> Cards = new ArrayList<>();
