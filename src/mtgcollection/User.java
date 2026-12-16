@@ -8,27 +8,29 @@ import java.sql.ResultSet;
 
 public class User {
     
-    public static String currentUserId = "invalid";
+    public static final int INVALID_USER_ID = -1;
+
+    public static int currentUserId = INVALID_USER_ID;
     public static String currentUsername = "NA";
-    
-    private static String GetUserId(Connection conn, String username) {
+
+    private static int GetUserId(Connection conn, String username) {
         try {
             String sql = "SELECT user_id FROM app_user WHERE username = ?";
             PreparedStatement pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, username);
             ResultSet result = pstmt.executeQuery();
             if (result.next()) {
-                String userId = result.getString("user_id");
+                int userId = result.getInt("user_id");
                 currentUsername = username;
                 return userId;
             }
             else {
-                return "invalid";
+                return INVALID_USER_ID;
             }
         }
         catch (SQLException ex) {
             System.out.println("SQL Exception: " + ex.getMessage());
-            return "invalid";
+            return INVALID_USER_ID;
         }
     }
 

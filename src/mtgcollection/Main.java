@@ -25,7 +25,7 @@ public class Main {
             do {
                 System.out.println("\n### MTG Collection ###");
 
-                if (!User.currentUserId.equals("invalid")) {
+                if (User.currentUserId != User.INVALID_USER_ID) {
                     System.out.println("Signed in as " + User.currentUsername);
                 } else {
                     System.out.println("1. Sign in");
@@ -108,17 +108,17 @@ public class Main {
         do {
             System.out.println("\n### MTG Collection ###");
 
-            if (!User.currentUserId.equals("invalid")) {
+            if (User.currentUserId != User.INVALID_USER_ID) {
                 System.out.println("Signed in as " + User.currentUsername);
             } else
                 return;
 
             // display collection here
             System.out.println("### TABLE ###");
-            
-            for(String card : Card.viewCards(conn, User.currentUserId))
+
+            for (String card : Card.viewCards(conn, User.currentUserId))
                 System.out.println(card);
-            
+
             System.out.println("1. Add Card   2. Remove Card   3. Exit");
             System.out.println("Option: ");
 
@@ -133,27 +133,43 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    System.out.print("Email: ");
-                        String email = scanner.nextLine();
-                        System.out.print("Username: ");
-                        String username = scanner.nextLine();
-                        System.out.print("Password: ");
-                        String password = scanner.nextLine();
-                        System.out.print("First Name: ");
-                        String firstname = scanner.nextLine();
-                        System.out.print("Last Name: ");
-                        String lastname = scanner.nextLine();
+                    System.out.print("Card name: ");
+                    String name = scanner.nextLine();
+                    System.out.print("Card Set: ");
+                    String set = scanner.nextLine();
+                    System.out.print("Card Rarity: ");
+                    String rarity = scanner.nextLine();
+                    System.out.print("Card Artist: ");
+                    String artist = scanner.nextLine();
+                    System.out.print("Card Value: ");
+                    int value;
+                    try {
+                        value = Integer.parseInt(scanner.nextLine().trim());
+                    } catch (NumberFormatException ex) {
+                        System.out.println("Card value must be a whole number.");
+                        break;
+                    }
 
-                        boolean registerSuccess = User.CreateUser(conn, username, password, firstname, lastname, email);
+                    boolean addSuccess = Card.CreateCard(conn, User.currentUserId, -1, name, set, rarity, artist, value);
 
-                        if (registerSuccess) {
-                            System.out.println("Registered successfully!");
-                        } else {
-                            System.out.println("Registration failed!");
-                        }
+                    if (addSuccess) {
+                        System.out.println("Card added!");
+                    } else {
+                        System.out.println("Could not add card.");
+                    }
+
                     break;
                 case 2:
-                    
+                    System.out.println("Enter the ID of the card to remove:");
+                    String cardid = scanner.nextLine();
+
+                    if (Card.deleteCard(conn, User.currentUserId, cardid)) {
+                        System.out.println("Card removed");
+                    } else {
+                        System.out.println("Card does not exist");
+                    }
+                    break;
+                case 3:
                     break;
                 default:
                     System.out.println("Invalid option.");
