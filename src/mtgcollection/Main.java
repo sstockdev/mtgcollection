@@ -33,7 +33,11 @@ public class Main {
                 }
 
                 System.out.println("3. View Collection");
-                System.out.println("4. Exit");
+                System.out.println("4. Create Deck");
+                System.out.println("5. Remove Deck");
+                System.out.println("6. Add Card to Deck");
+                System.out.println("7. View Deck Cards");
+                System.out.println("8. Exit");
                 System.out.println("Option: ");
 
                 if (scanner.hasNextInt()) {
@@ -86,11 +90,67 @@ public class Main {
                         ViewCollectionMenu(conn);
                         break;
                     case 4:
+                        System.out.print("Deck Name: ");
+                        String deckName = scanner.nextLine();
+                        System.out.print("Deck Description: ");
+                        String deckDesc = scanner.nextLine();
+                        System.out.print("Deck Format: ");
+                        String deckFormat = scanner.nextLine();
+
+                        boolean createSuccess = Deck.create(conn, deckName, deckDesc, deckFormat);
+
+                        if (createSuccess) {
+                            System.out.println("Deck created!");
+                        } else {
+                            System.out.println("Could not create deck...");
+                        }
+                        break;
+                    case 5:
+                        System.out.print("Deck ID to remove: ");
+                        int removeDeckId = scanner.nextInt();
+                        scanner.nextLine();
+
+                        boolean removeSuccess = Deck.remove(conn, removeDeckId);
+
+                        if (removeSuccess) {
+                            System.out.println("Deck removed!");
+                        } else {
+                            System.out.println("Could not remove deck...");
+                        }
+
+                        break;
+                    case 6:
+                        System.out.print("Deck ID: ");
+                        int deckId = scanner.nextInt();
+                        System.out.print("Card ID: ");
+                        int cardId = scanner.nextInt();
+                        scanner.nextLine();
+
+                        boolean addSuccess = Deck.addCard(conn, deckId, cardId);
+
+                        if (addSuccess) {
+                            System.out.println("Card added to deck!");
+                        } else {
+                            System.out.println("Could not add card...");
+                        }
+
+                        break;
+                    case 7:
+                        System.out.print("Deck ID: ");
+                        int viewDeckId = scanner.nextInt();
+                        scanner.nextLine();
+
+                        System.out.println("### DECK CARDS ###");
+                        for (String card : Deck.cards(conn, viewDeckId)) {
+                            System.out.println(card);
+                        }
+                        break;
+                    case 8:
                         break;
                     default:
                         System.out.println("Invalid option.");
                 }
-            } while (choice != 4);
+            } while (choice != 8);
 
             scanner.close();
 
